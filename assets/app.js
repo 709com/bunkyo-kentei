@@ -39,6 +39,69 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch { /* 消えても困らない */ } }
 };
 
+// ---- 手ごたえの演出（D44）-------------------------------------
+// 「動きを減らす」設定のときは、紙ふぶき・震え・結果発表のためを出さない
+const CALM = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const buzz = p => { if (!CALM() && navigator.vibrate) { try { navigator.vibrate(p); } catch { } } };
+const getJ = (k, d) => { try { const v = JSON.parse(store.get(k)); return v && typeof v === "object" ? v : d; } catch { return d; } };
+// 紙ふぶき：外の部品は使わない。x・y は画面の中の位置（0〜1）
+let fxRun = 0;
+function confetti(n, x, y, gold) {
+  const cv = $("fx"); if (!cv || CALM() || !cv.getContext) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const css = getComputedStyle(document.documentElement);
+  const cols = (gold ? ["--gold", "--yellow", "--gold", "--yellow", "--red"] : ["--green", "--red", "--gold", "--yellow", "--ai"]).map(v => css.getPropertyValue(v).trim() || "#a8821f");
+  const ps = Array.from({ length: n }, () => {
+    const a = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.1, v = 5 + Math.random() * 9;
+    return { x: x * W, y: y * H, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 5 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - .5) * .5, c: pick(cols) };
+  });
+  const run = ++fxRun, t0 = performance.now(), life = n > 40 ? 2600 : 900;
+  (function step(t) {
+    if (run !== fxRun) return;
+    const k = (t - t0) / life;
+    ctx.clearRect(0, 0, W, H);
+    if (k >= 1) return;
+    ctx.globalAlpha = k > .7 ? (1 - k) / .3 : 1;
+    ps.forEach(p => {
+      p.vy += .28; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2))); ctx.restore();
+    });
+    requestAnimationFrame(step);
+  })(t0);
+}
+const at = el => { const r = el.getBoundingClientRect(); return [(r.left + r.width / 2) / innerWidth, (r.top + r.height / 2) / innerHeight]; };
+
+// スタンプ帳：合格した級と、全問正解（金）。このスマホの中だけに残す
+function renderStamps(fresh) {
+  const st = getJ("kentei_stamps", {}), box = $("stamps"); if (!box) return;
+  if (!Object.keys(st).length) { box.hidden = true; return; }
+  box.hidden = false;
+  const got = [5, 4, 3, 2, 1].filter(n => st[n]).length, gold = [5, 4, 3, 2, 1].filter(n => st[n] === "g").length;
+  box.innerHTML = `<p class="cap">${ruby(`スタンプ帳[ちょう]　${got} ／ 5（金[きん] ${gold}）`)}</p><ol>` + [5, 4, 3, 2, 1].map(n => {
+    const s = st[n], label = s === "g" ? "全問正解" : s ? "合格" : "まだ";
+    return `<li><span class="stamp ${s || ""}${fresh === n ? " fresh" : ""}" aria-label="${n}級 ${label}"><span aria-hidden="true"><b>${n}${ruby("級[きゅう]")}</b>${s === "g" ? "金" : s ? "合格" : ""}</span></span></li>`;
+  }).join("") + "</ol>";
+}
+// 今日の一問に答えた日が、何日つづいているか
+const dayBefore = d => jstDate(new Date(new Date(d + "T00:00:00+09:00").getTime() - 86400e3));
+function renderDays(justNow) {
+  const el = $("im-days"); if (!el) return;
+  const s = getJ("kentei_days", {}), today = jstDate(), n = Number(s.n) || 0;
+  let t = "";
+  if (s.last === today && n >= 1) t = n >= 2 ? `<b>${n}</b>${ruby("日[にち]れんぞく。")}` : ruby("今日[きょう]の分[ぶん]は 済[す]み。あしたも来[く]ると 2日[ふつか]れんぞく。");
+  else if (s.last === dayBefore(today) && n >= 1) t = ruby(`きのうまで ${n}日[にち]れんぞく。今日[きょう]も答[こた]えると `) + `<b>${n + 1}</b>${ruby("日[にち]。")}`;
+  el.hidden = !t; el.innerHTML = t;
+  if (justNow && t && s.last === today && n >= 2) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+}
+function markDay() {
+  const s = getJ("kentei_days", {}), today = jstDate();
+  if (s.last === today) return;
+  const n = s.last === dayBefore(today) ? (Number(s.n) || 0) + 1 : 1;
+  store.set("kentei_days", JSON.stringify({ last: today, n }));
+}
+
 // ---- キャラクター ---------------------------------------------
 function say(elId, scene, extra) {
   const el = $(elId); if (!el) return;
@@ -79,7 +142,7 @@ async function loadBank() {
 }
 
 // ---- トップ ---------------------------------------------------
-let oneCount = 0;
+let oneCount = 0, freshStamp = 0;
 function buildLevels() {
   const box = $("levels"); box.innerHTML = "";
   [5, 4, 3, 2, 1].forEach(n => {
@@ -94,6 +157,7 @@ function buildLevels() {
   });
   const best = Number(store.get("kentei_best"));
   if (best >= 1 && best <= 5) { $("mybest").hidden = false; setR("mybest", `あなたの今[いま]の称号[しょうごう]：${TITLE[best]}`); }
+  renderStamps(freshStamp); freshStamp = 0;
 }
 
 // 今日の一問：日付から決まる1問（同じ日は全員同じ）。各級10問固定なので、合格の基準がきびしい2・1級からは出さない（D43）
@@ -113,8 +177,11 @@ function ichimon() {
   box.querySelectorAll(".ch").forEach(b => b.addEventListener("click", () => {
     const ci = Number(b.dataset.ci), ok = ci === ans;
     box.querySelectorAll(".ch").forEach(x => { x.disabled = true; const xi = Number(x.dataset.ci); if (xi === ans) x.classList.add("ok"); else if (xi === ci) x.classList.add("ng"); });
-    $("im-judge").innerHTML = judgeHtml(ok, it, false);
+    $("im-judge").innerHTML = judgeHtml(ok, it, !ok);
+    if (ok) { b.classList.add("glow"); buzz(30); confetti(14, ...at(b)); }
+    markDay(); renderDays(true);
   }));
+  renderDays(false);
   fitOneLine(box);
 }
 
@@ -140,12 +207,12 @@ const BATSU = `<svg viewBox="0 0 64 64" fill="none" stroke="var(--red)" stroke-w
 function judgeHtml(ok, it, shake) {
   const w = ok ? pick(["正解[せいかい]", "お見事[みごと]", "さすが"]) : pick(["残念[ざんねん]", "惜[お]しい", "うーん"]);
   const src = safeUrl(it.src) ? `<div class="src"><a href="${esc(it.src)}" target="_blank" rel="noopener">${ruby("出典[しゅってん]")}</a>${it.note ? `（${esc(it.note)}）` : ""}</div>` : "";
-  return `<div class="judge ${!ok && shake ? "shake" : ""}">${ok ? MARU : BATSU}<div><div>${ruby(w)}</div><div class="exp">${ruby(it.e)}</div>${src}</div></div>`;
+  return `<div class="judge ${ok ? "hit" : shake ? "shake" : ""}">${ok ? MARU : BATSU}<div><div>${ruby(w)}</div><div class="exp">${ruby(it.e)}</div>${src}</div></div>`;
 }
 
-let cur = null, idx = 0, set = [], picks = [], hits = [];
+let cur = null, idx = 0, set = [], picks = [], hits = [], run = 0;
 function start(n) {
-  cur = n; idx = 0; picks = []; hits = [];
+  cur = n; idx = 0; picks = []; hits = []; run = 0;
   set = shuffle([...(BANK[n] || [])]).slice(0, PER).map(it => ({ it, order: shuffle([0, 1, 2]) }));
   if (set.length < PER) return;
   $("home").hidden = true; $("result").hidden = true; $("quiz").hidden = false;
@@ -160,9 +227,18 @@ function show() {
   $("qnum").innerHTML = `<span>${ruby(LEVELS[cur].name)}</span><span>${ruby(`第[だい]${idx + 1}問[もん]`)} ／ 10</span>`;
   $("qtext").innerHTML = ruby(it.q);
   $("choices").innerHTML = order.map((ci, pos) => `<button class="ch" type="button" data-ci="${ci}"><span class="mk">${MARKS[pos]}</span><span>${ruby(it.c[ci])}</span></button>`).join("");
-  $("judge").innerHTML = ""; $("next").hidden = true;
+  $("judge").innerHTML = ""; $("next").hidden = true; $("streak").hidden = true;
+  showNeed();
   document.querySelectorAll("#choices .ch").forEach(b => b.addEventListener("click", () => answer(Number(b.dataset.ci))));
   fitOneLine($("choices"));
+}
+// 合格まで あと何問か
+function showNeed() {
+  const L = LEVELS[cur], s = hits.filter(Boolean).length, left = PER - hits.length, need = L.pass - s, el = $("need");
+  el.className = "need";
+  if (need <= 0) { el.className = "need reach"; setR("need", "合格[ごうかく]ラインに届[とど]きました。"); }
+  else if (need > left) setR("need", "合格[ごうかく]には もう届[とど]きません。最後[さいご]まで どうぞ。");
+  else setR("need", `合格[ごうかく]まで あと${need}問[もん]`);
 }
 function answer(ci) {
   if (picks.length > idx) return;
@@ -170,7 +246,19 @@ function answer(ci) {
   picks.push(ci + 1); hits.push(ok);
   document.querySelectorAll("#choices .ch").forEach(b => { b.disabled = true; const x = Number(b.dataset.ci); if (x === ans) b.classList.add("ok"); else if (x === ci) b.classList.add("ng"); });
   $("judge").innerHTML = judgeHtml(ok, it, true);
-  $("bar").children[idx].className = ok ? "on" : "off";
+  $("bar").children[idx].className = ok ? "on new" : "off";
+  run = ok ? run + 1 : 0;
+  const st = $("streak");
+  if (ok) {
+    const hit = [...document.querySelectorAll("#choices .ch")].find(b => Number(b.dataset.ci) === ans);
+    if (hit) { hit.classList.add("glow"); confetti(run >= 5 ? 26 : 14, ...at(hit), run >= 5); }
+    buzz(run >= 3 ? [30, 40, 30] : 30);
+  } else buzz(80);
+  if (run >= 2) {
+    st.hidden = false; st.className = "streak go" + (run >= 8 ? " s8" : run >= 5 ? " s5" : run >= 3 ? " s3" : "");
+    setR("streak", `${run}問[もん]れんぞく${run >= 8 ? "！！！" : run >= 5 ? "！！" : run >= 3 ? "！" : ""}`);
+  } else st.hidden = true;
+  showNeed();
   say("chara-home", ok ? "ok" : "ng");
   $("next").hidden = false; setR("next", idx === set.length - 1 ? "結果[けっか]を見[み]る" : "次[つぎ]へ"); $("next").focus();
 }
@@ -187,11 +275,39 @@ function finish() {
   $("certwrap").hidden = true; $("regmsg").hidden = true; $("regmsg").className = "reg";
   $("name").value = ""; $("name").disabled = false; $("nanoru").disabled = false; $("hp").value = "";
   setR("rlevel", `${KENTEI} ${L.name}`);
-  const big = $("rbig"); big.innerHTML = ruby(pass ? "合格[ごうかく]！" : "不合格[ふごうかく]…");
-  big.classList.remove("pop"); void big.offsetWidth; big.classList.add("pop");
+  const big = $("rbig"), res = $("result"), up = $("rup");
+  const before = Number(store.get("kentei_best")) || 9, stamps = getJ("kentei_stamps", {}), had = stamps[cur];
+  const rose = pass && cur < before, perfect = s === PER;
+  up.hidden = true;
+  const reveal = () => {
+    res.classList.remove("rolling"); big.classList.remove("roll");
+    big.innerHTML = ruby(pass ? "合格[ごうかく]！" : "不合格[ふごうかく]…");
+    big.classList.remove("pop"); void big.offsetWidth; big.classList.add("pop");
+    if (rose) {
+      up.hidden = false;
+      setR("rup", before <= 5 ? `昇格[しょうかく]：${TITLE[before]} → ${TITLE[cur]}` : `称号[しょうごう]を 手[て]に入[い]れた：${TITLE[cur]}`);
+      up.classList.remove("rise"); void up.offsetWidth; up.classList.add("rise");
+    }
+    if (pass) { buzz(perfect ? [40, 60, 40, 60, 120] : [40, 60, 80]); confetti(perfect ? 160 : 90, .5, .35, perfect); }
+    else buzz(120);
+  };
+  if (CALM()) reveal();
+  else {
+    // 結果発表のため：数字がまわってから止まる
+    res.classList.add("rolling"); big.classList.remove("pop"); big.classList.add("roll");
+    const t0 = performance.now(), mine = cur;
+    (function spin(t) {
+      if (cur !== mine || $("result").hidden) { res.classList.remove("rolling"); return; }
+      if (t - t0 > 1500) return reveal();
+      big.textContent = `${Math.floor(Math.random() * 11)} ／ 10`;
+      setTimeout(() => requestAnimationFrame(spin), 60 + (t - t0) / 12);
+    })(t0);
+  }
   setR("rscore", `10問中[もんちゅう] ${s}問[もん]正解[せいかい]（合格[ごうかく]は${L.pass}問[もん]から）`);
   setR("rmsg", pass
     ? `今日[きょう]からあなたは「${TITLE[cur]}」を名乗[なの]れます。` + (s === 10 ? "全問正解[ぜんもんせいかい]。" : "何[なに]ももらえませんが。")
+    : cur === 1 && s === 9 ? `あと1問[もん]でした。今日[きょう]は「${FAIL_TITLE}」。`
+    : s === L.pass - 1 ? `あと1問[もん]。今日[きょう]は「${FAIL_TITLE}」。`
     : (s >= 5 ? `あと少[すこ]し。今日[きょう]は「${FAIL_TITLE}」。` : `引[ひ]っ越[こ]してきたばかり？ 今日[きょう]は「${FAIL_TITLE}」。`));
   if (pass) {
     setR("namelabel", "ニックネームで名乗[なの]る");
@@ -212,7 +328,11 @@ function finish() {
   };
   $("xpost").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(CFG.SITE_URL || location.href)}`;
   say("chara-home", pass ? "pass" : "fail", pass ? "hop" : "");
-  if (pass) { const best = Number(store.get("kentei_best")) || 9; if (cur < best) store.set("kentei_best", String(cur)); }
+  if (pass) {
+    const best = Number(store.get("kentei_best")) || 9; if (cur < best) store.set("kentei_best", String(cur));
+    const now = perfect ? "g" : "p";
+    if (had !== "g" && had !== now) { stamps[cur] = now; store.set("kentei_stamps", JSON.stringify(stamps)); freshStamp = cur; }
+  }
   window.scrollTo({ top: 0 });
 }
 function shareText() {

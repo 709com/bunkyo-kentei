@@ -172,6 +172,38 @@ footer a{color:var(--sub)}
 @keyframes rise{0%{transform:translateY(24px);opacity:0}100%{transform:none;opacity:1}}
 .hop svg{animation:hop .8s ease-in-out 2}
 @keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}}
+/* 手ごたえの演出（D44）：正解のきらめき、連続正解、結果発表、紙ふぶき、スタンプ帳 */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.need{margin:-6px 0 10px;font-size:.84rem;color:var(--sub);text-align:right;min-height:1.4em}
+.need.reach{color:var(--green);font-weight:500}
+.streak{margin:12px 0 -4px;font-family:var(--head);font-weight:500;color:var(--gold);text-align:center;font-size:1.05rem;transform-origin:50% 60%}
+.streak.s3{font-size:1.3rem}.streak.s5{font-size:1.6rem}.streak.s8{font-size:1.95rem}
+.streak.go{animation:pop .45s cubic-bezier(.2,1.8,.4,1) both}
+.judge.hit svg{animation:burst .5s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes burst{0%{transform:scale(.2) rotate(-20deg);opacity:0}70%{transform:scale(1.25)}100%{transform:none;opacity:1}}
+.ch.ok.glow{animation:glow .7s ease-out}
+@keyframes glow{0%{box-shadow:0 0 0 0 var(--yellow)}60%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.bar i.on.new{animation:tick .4s ease-out}
+@keyframes tick{0%{transform:scaleY(3)}100%{transform:none}}
+.result .big.roll{font-variant-numeric:tabular-nums;color:var(--sub)}
+.result.rolling .score,.result.rolling .msg,.result.rolling .namebox,.result.rolling .row{visibility:hidden}
+.up{font-family:var(--head);font-weight:500;color:var(--gold);font-size:1.15rem;margin:0 0 6px}
+.stamps{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.stamps .cap{font-size:.84rem;color:var(--sub);margin:0 0 8px;text-align:center}
+.stamps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;justify-items:center}
+.stamp{width:52px;height:52px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;color:var(--line);
+  font-family:var(--head);font-weight:500;font-size:.78rem;line-height:1.15;text-align:center}
+.stamp b{display:block;font-size:1.05rem;font-weight:500}
+.stamp.p{border:3px double var(--red);color:var(--red);transform:rotate(-8deg)}
+.stamp.g{border:3px double var(--gold);color:var(--gold);transform:rotate(-8deg);background:color-mix(in srgb,var(--yellow) 18%,transparent)}
+.stamp.fresh{animation:stampin .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampin{0%{transform:scale(2.4) rotate(-8deg);opacity:0}100%{transform:rotate(-8deg);opacity:1}}
+.days{text-align:center;margin-top:10px}
+.days b{color:var(--gold);font-weight:500;font-size:1.1em}
+@media (prefers-reduced-motion:reduce){
+  .streak.go,.judge.hit svg,.ch.ok.glow,.bar i.on.new,.stamp.fresh{animation:none}
+  #fx{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   .shake,.pop,.rise,.hop svg{animation:none}
   .lv,.btn{transition:none}

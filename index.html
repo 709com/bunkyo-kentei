@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Zen+Old+Mincho:wght@700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 <div class="wrap">
@@ -45,6 +45,7 @@
         <p class="q" id="im-q"></p>
         <div class="choices" id="im-choices"></div>
         <div id="im-judge"></div>
+        <p class="note days" id="im-days" hidden></p>
       </section>
 
       <section class="box">
@@ -57,14 +58,17 @@
         </div>
         <p class="zero"><span>1<ruby>級<rt>きゅう</rt></ruby> <ruby>合格者<rt>ごうかくしゃ</rt></ruby>（いまのところ）</span><span><b id="zero-count">0</b><ruby>人<rt>にん</rt></ruby></span></p>
         <p class="note" id="mybest" hidden></p>
+        <div class="stamps" id="stamps" hidden></div>
       </section>
     </section>
 
     <section id="quiz" class="box" hidden>
       <div class="bar" id="bar"></div>
+      <p class="need" id="need"></p>
       <p class="qnum" id="qnum"></p>
       <p class="q" id="qtext"></p>
       <div class="choices" id="choices"></div>
+      <p class="streak" id="streak" hidden></p>
       <div id="judge" aria-live="polite"></div>
       <div class="row end" style="margin-top:16px">
         <button class="btn ghost" id="quit" type="button">やめる</button>
@@ -75,6 +79,7 @@
     <section id="result" class="box result" hidden>
       <p class="lvl" id="rlevel"></p>
       <p class="big" id="rbig"></p>
+      <p class="up" id="rup" hidden></p>
       <p class="score" id="rscore"></p>
       <p class="msg" id="rmsg"></p>
 
@@ -150,8 +155,9 @@
     <span class="patrol" id="patrol" hidden>見回りお休み中</span>
   </footer>
 </div>
+<canvas id="fx" aria-hidden="true"></canvas>
 <script src="assets/config.js?v=5"></script>
 <script src="assets/chara.js?v=5"></script>
-<script src="assets/app.js?v=6"></script>
+<script src="assets/app.js?v=7"></script>
 </body>
 </html>
