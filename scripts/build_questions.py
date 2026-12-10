@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "questions"
-NG = ["トリビア", "選挙", "投票", "政党"]
+NG = ["トリビア", "選挙", "政治", "投票", "政党"]
 COLS = ["id", "level", "genre", "question", "choice1", "choice2", "choice3", "answer",
         "explanation", "source_url", "source_note", "verified_on", "freshness", "status", "memo"]
 

@@ -96,9 +96,9 @@ function buildLevels() {
   if (best >= 1 && best <= 5) { $("mybest").hidden = false; setR("mybest", `あなたの今[いま]の称号[しょうごう]：${TITLE[best]}`); }
 }
 
-// 今日の一問：日付から決まる1問（同じ日は全員同じ）
+// 今日の一問：日付から決まる1問（同じ日は全員同じ）。各級10問固定なので、合格の基準がきびしい2・1級からは出さない（D43）
 function ichimon() {
-  const all = [5, 4, 3, 2, 1].flatMap(n => (BANK[n] || []).map(it => ({ ...it, lv: n }))).sort((a, b) => a.id < b.id ? -1 : 1);
+  const all = [5, 4, 3].flatMap(n => (BANK[n] || []).map(it => ({ ...it, lv: n }))).sort((a, b) => a.id < b.id ? -1 : 1);
   if (!all.length) return;
   const d = jstDate();
   let h = 2166136261; for (const c of d) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
