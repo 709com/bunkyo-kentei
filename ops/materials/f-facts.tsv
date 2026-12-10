@@ -1,0 +1,51 @@
+fact_id	theme	level_hint	fact	quote	doc_title	page	source_url	text_file
+f01	交通・都電	やさしい	文京区で初めて路面電車が通ったのは、明治37年（1904年）の本郷三丁目交差点である。	文京区域で初めて本郷三丁目交差点に路面電車が開通しました	文京ふるさと歴史館「4.本郷三丁目交差点と路面電車」（更新2024年5月5日）		https://www.city.bunkyo.lg.jp/rekishikan/p004323.html	f-honkyo-tram.txt
+f02	交通・都電	ふつう	路面電車が「都電」という名称になったのは、昭和18年（1943年）に東京都が誕生したときである。	昭和18年（1943）に東京都が誕生すると、都電と名称を変え	文京ふるさと歴史館「4.本郷三丁目交差点と路面電車」（更新2024年5月5日）		https://www.city.bunkyo.lg.jp/rekishikan/p004323.html	f-honkyo-tram.txt
+f03	交通・都電	ふつう	本郷三丁目交差点を走っていた都電16系統は、昭和46年（1971年）3月に廃止された。	本郷三丁目交差点を走っていた都電16系統は昭和46年3月に廃止されました	文京ふるさと歴史館「4.本郷三丁目交差点と路面電車」（更新2024年5月5日）		https://www.city.bunkyo.lg.jp/rekishikan/p004323.html	f-honkyo-tram.txt
+f04	交通・都電	ふつう	路面電車が文京区全域を走るようになったのは、昭和年間の初めである。	昭和年間初めには文京区全域を路面電車が走るようになりました	文京ふるさと歴史館「4.本郷三丁目交差点と路面電車」（更新2024年5月5日）		https://www.city.bunkyo.lg.jp/rekishikan/p004323.html	f-honkyo-tram.txt
+f05	交通・電信柱	難しい	明治年間の中頃、電信柱や電線は都市の景観を損ねるという意見が現れ、論争になった。	明治年間中頃には早くも電信柱や電線が都市の景観を損ねるという意見が現れ、論争にもなりました	文京ふるさと歴史館「A 本郷界隈 1.路面電車と電信柱」		https://www.city.bunkyo.lg.jp/rekishikan/p004320.html	f-tram-denshinbashira.txt
+f06	交通・電信柱	やさしい	電信柱は、東京の電化とともに広がり、文明開化の象徴となった。	電信柱は文明開化の象徴となりましたが	文京ふるさと歴史館「A 本郷界隈 1.路面電車と電信柱」		https://www.city.bunkyo.lg.jp/rekishikan/p004320.html	f-tram-denshinbashira.txt
+f07	町名・本郷	やさしい	本郷は、もとは湯島の一部で、「湯島本郷」から湯島を省いて本郷と呼ぶようになった。	本郷はもとは湯島の一部で、その中心という意味で湯島本郷というべきところ、湯島を省略して本郷と称するようになりました	文京ふるさと歴史館「A 本郷界隈 2.まちの名前」		https://www.city.bunkyo.lg.jp/rekishikan/p004321.html	f-hongou-machimei.txt
+f08	町名・本郷	ふつう	本郷には商売にちなむ通称（肴店、蜊店横町、湯屋横町、油揚横町など）が付けられた。	肴店（さかなだな）・蜊店（あさりだな）横町・湯屋（ゆや）横町・油揚（あぶらあげ）横町	文京ふるさと歴史館「A 本郷界隈 2.まちの名前」		https://www.city.bunkyo.lg.jp/rekishikan/p004321.html	f-hongou-machimei.txt
+f09	町名・本郷	やさしい	明治時代に、本郷三丁目交差点の北側（加賀藩上屋敷跡）に東京大学ができた。	交差点の北側（加賀藩上屋敷跡）に東京大学ができ	文京ふるさと歴史館「A 本郷界隈 2.まちの名前」		https://www.city.bunkyo.lg.jp/rekishikan/p004321.html	f-hongou-machimei.txt
+f10	川・神田川	やさしい	神田川は、文京区で唯一の開渠（見える河川）である。	神田川は、文京区で唯一の開渠（見える河川）なのです	水と緑の関口コース（文京区観光ガイド作成パンフレット）	2	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f11	川・神田川	ふつう	神田川は吉祥寺の井の頭の池を水源とし、全長24.6キロメートルで隅田川へ注ぐ。	吉祥寺の井の頭の池を水源とし、両国手前の柳橋の下流で隅田川へ注ぐ、全長24.6キロメートルの河川です	水と緑の関口コース（文京区観光ガイド作成パンフレット）	2	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f12	川・暗渠	ふつう	文京区には6つの河川が流れているが、神田川以外はすべて暗渠（外から見えない水路）になっている。	文京区には、6 つの河川（藍染川、東大下水、小石川、東青柳下水（水窪川）、弦巻川、神田川）が流れていますが、神田川以外はすべて暗渠となっています	水と緑の関口コース（文京区観光ガイド作成パンフレット）	2	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f13	川・神田川	ふつう	神田川では、1910年（明治43年）の大洪水で甚大な被害が出た。	特に1910 年（明治43 年）の大洪水では、甚大な被害を出しました	水と緑の関口コース（文京区観光ガイド作成パンフレット）	1	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f14	川・神田川	ふつう	明治43年（1910年）の神田川の大洪水では、家屋全壊は2,121戸だった。	家屋全壊 ............................... 2,121 戸	水と緑の関口コース（文京区観光ガイド作成パンフレット）	1	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f15	川・神田川	ふつう	神田川の治水工事は、大井玄洞氏が着手し、大正8年（1919年）に完成した。	1919 年（大正8 年）に完成させました	水と緑の関口コース（文京区観光ガイド作成パンフレット）	1	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f16	川・桜	ふつう	江戸川公園の桜は、明治17年（1900年）ごろ近くの住人が土手に植えたのが始まりである。	これは1900 年（明治17 年）ごろ、近くの住人が、自宅前の土手に桜を植えたのが始まりです	水と緑の関口コース（文京区観光ガイド作成パンフレット）	2	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f17	川・神田川	難しい	昭和40年（1965年）の河川法改正で、江戸川と呼ばれていた区間を含め、水源から一貫して神田川に改められた。	1965 年（昭和40 年）の河川法の改正で、水源から一貫して神田川に改め	水と緑の関口コース（文京区観光ガイド作成パンフレット）	1	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f18	川・江戸川	ふつう	江戸川公園から飯田橋駅まで約2キロの区間は、昔は「江戸川」と呼ばれていた。	飯田橋駅まで約2 キロの区間を昔は江戸川と呼んでいたからです	水と緑の関口コース（文京区観光ガイド作成パンフレット）	1	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f19	川・神田川	やさしい	関口芭蕉庵は、俳聖・松尾芭蕉が神田川の改修工事に携わったときに住んでいた場所である。	「関口芭蕉庵」は、俳聖・松尾芭蕉が神田川の改修工事に携わったときに住んでいた場所です	水と緑の関口コース（文京区観光ガイド作成パンフレット）	3	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f20	川・散策	やさしい	「水と緑の関口コース」は、東京メトロ江戸川橋駅から神田川に沿って歩くコースである。	東京メトロ江戸川橋駅から、神田川に沿って歩く、四季折々の眺めを楽しむコースです	水と緑の関口コース（文京区観光ガイド作成パンフレット）	1	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f21	川・水防	難しい	神田川流域の華水橋及び隆慶橋付近の水位計が警戒または危険水位に達すると、水防サイレンが鳴る。	神田川流域の華水橋及び隆慶橋付近設置の水位計が、警戒または危険水位に達したときには	水害への備え（区公式ページ、更新2026年7月31日）		https://www.city.bunkyo.lg.jp/b009/p000016.html	f-suigai-sonae.txt
+f22	川・水防	難しい	水防サイレンの警戒水位の音は、1セット（3分間）で、10秒吹鳴・5秒休・10秒吹鳴を繰り返す。	1セット（3分間）＝10秒吹鳴（5秒休）10秒吹鳴	水害への備え（区公式ページ、更新2026年7月31日）		https://www.city.bunkyo.lg.jp/b009/p000016.html	f-suigai-sonae.txt
+f23	川・水防	難しい	水防サイレンの危険水位の音は、1セット（5分間）で、20秒吹鳴・10秒休・20秒吹鳴を繰り返す。	1セット（5分間）＝20秒吹鳴（10秒休）20秒吹鳴	水害への備え（区公式ページ、更新2026年7月31日）		https://www.city.bunkyo.lg.jp/b009/p000016.html	f-suigai-sonae.txt
+f24	川・水害	やさしい	文京区で浸水被害が起こる恐れがあるのは、6月ごろの梅雨時から10月までで、台風発生時期を中心とする。	6月ごろの梅雨時から、10月までの台風発生時期を中心に、区内でも浸水被害が発生する恐れがあります	水害への備え（区公式ページ、更新2026年7月31日）		https://www.city.bunkyo.lg.jp/b009/p000016.html	f-suigai-sonae.txt
+f25	町名・住居表示	ふつう	住居表示は、昭和39年から昭和42年にかけて文京区全域で実施された。	昭和39年から昭和42年にかけて、文京区全域の住居表示を実施しました	住居表示の届出（区公式ページ）		https://www.city.bunkyo.lg.jp/b011/p004704.html	f-juukyo-hyoji.txt
+f26	川・暗渠	やさしい	暗渠とは、覆いをしたり地下に設けたりして、外から見えない水路のことである。	暗渠（あんきょ）＝覆いをしたり地下に設けたりして、外から見えない水路	水と緑の関口コース（文京区観光ガイド作成パンフレット）	2	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f27	交通・コミュニティバス	ふつう	コミュニティバス「Bーぐる」の第一路線は、平成21年（2009年）4月1日にルートが変更された。	平成21 年4 月1 日 第一路線ルート変更後	文京区コミュニティバス「Bーぐる」の概要（資料3）	5	https://www.city.bunkyo.lg.jp/documents/1099/siryou3-gaiyou.pdf	f-bguru-gaiyou.txt
+f28	道路・特定緊急輸送道路	ふつう	文京区内で特定緊急輸送道路に指定された道路のうち、目白通りは補助76号線（一部は放射7号線）である。	放射7号線の一部・補助76号線（目白通り）	特定緊急輸送道路の指定について（区公式ページ、令和7年度末時点資料）		https://www.city.bunkyo.lg.jp/b033/p004720.html	f-tokutei-kinkyu.txt
+f29	道路・特定緊急輸送道路	難しい	特定緊急輸送道路には、国道17号（本郷通り、旧白山通り）や国道254号（春日通り）などが指定された。	文京区では、国道17号（本郷通り、旧白山通り）及び国道254号（春日通り）、放射14号線（蔵前橋通り）	特定緊急輸送道路の指定について（区公式ページ、令和7年度末時点資料）		https://www.city.bunkyo.lg.jp/b033/p004720.html	f-tokutei-kinkyu.txt
+f30	道路・特定緊急輸送道路	難しい	特定緊急輸送道路は、東京都の「東京における緊急輸送道路沿道建築物の耐震化を推進する条例」に基づいて指定された。	「東京における緊急輸送道路沿道建築物の耐震化を推進する条例」に基づき	特定緊急輸送道路の指定について（区公式ページ、令和7年度末時点資料）		https://www.city.bunkyo.lg.jp/b033/p004720.html	f-tokutei-kinkyu.txt
+f31	自転車・計画	難しい	文京区自転車活用推進計画は、自転車活用推進法（平成28年法律第113号）第11条第1項の規定により策定された。	自転車活用推進法（平成28年法律第113号）第11条第1項の規定により	文京区自転車活用推進計画について（区公式ページ、更新2024年12月12日）		https://www.city.bunkyo.lg.jp/b034/p001094/index.html	f-jitensha-keikaku.txt
+f32	自転車・計画	ふつう	文京区自転車活用推進計画（令和4年7月策定）には、文京区自転車ネットワークも含まれている。	文京区自転車活用推進計画には、文京区自転車ネットワークも包含しております	文京区自転車活用推進計画について（区公式ページ、更新2024年12月12日）		https://www.city.bunkyo.lg.jp/b034/p001094/index.html	f-jitensha-keikaku.txt
+f33	自転車・ルール	ふつう	自転車は車道通行が原則だとほぼすべての人が知っているが、半数以上の人が守っていない。	自転車は車道通行が原則となっていることをほぼすべての人が知っているものの、半数以上の人が守っていない状況です	文京区自転車活用推進計画 資料編（令和4年7月）	12	https://www.city.bunkyo.lg.jp/documents/1121/202276134450.pdf	f-jitensha-shiryou.txt
+f34	自転車・ヘルメット	ふつう	ヘルメットを持っている人は約1割で、そのうち着用している人は4％程度である。	ヘルメットを持っている人は約1 割となっており	文京区自転車活用推進計画 資料編（令和4年7月）	15	https://www.city.bunkyo.lg.jp/documents/1121/202276134450.pdf	f-jitensha-shiryou.txt
+f35	自転車・学生	やさしい	学生の約6割が、通学時以外にも自転車を利用している。	学生の約6 割が通学時以外で自転車を利用しており	文京区自転車活用推進計画 資料編（令和4年7月）	25	https://www.city.bunkyo.lg.jp/documents/1121/202276134450.pdf	f-jitensha-shiryou.txt
+f36	自転車・事故	難しい	自転車関連事故の多い路線の抽出条件は、2年間で事故が2件以上発生している路線である。	抽出条件：2 年間で事故が2 件以上発生している路線	文京区自転車活用推進計画 資料編（令和4年7月）	44	https://www.city.bunkyo.lg.jp/documents/1121/202276134450.pdf	f-jitensha-shiryou.txt
+f37	自転車・ヒヤリハット	ふつう	自転車ヒヤリハットマップは、計画策定に向け令和3年6月に実施した区民アンケートをもとに公開された。	本計画の策定に向け、令和3年6月に実施した区民アンケートにおいて	文京区自転車活用推進計画について（区公式ページ、更新2024年12月12日）		https://www.city.bunkyo.lg.jp/b034/p001094/index.html	f-jitensha-keikaku.txt
+f38	自転車・通行空間	ふつう	区内の自転車通行空間の整備状況は、令和8年3月末時点の資料が公開されている。	区内の自転車通行空間の整備状況（令和8年3月末時点）	通行空間の整備状況について【はしる】（区公式ページ、更新2026年4月30日）		https://www.city.bunkyo.lg.jp/b034/p001081.html	f-jitensha-tsukou.txt
+f39	自転車・通行空間	やさしい	区は、自転車が安全で快適に走れるよう、自転車通行空間を計画的に整備している。	自転車が安全で快適に走ることができるよう自転車通行空間の計画的な整備を進めています	通行空間の整備状況について【はしる】（区公式ページ、更新2026年4月30日）		https://www.city.bunkyo.lg.jp/b034/p001081.html	f-jitensha-tsukou.txt
+f40	交通・コミュニティバス	やさしい	コミュニティバス「Bーぐる」は3ルートあり、いずれも文京シビックセンターから運行している。	「千駄木・駒込ルート」「目白台・小日向ルート」「本郷・湯島ルート」の3ルートが文京シビックセンターより運行しています	交通（区公式ページ）		https://www.city.bunkyo.lg.jp/b014/p003995.html	f-koutsu-top.txt
+f41	交通・コミュニティバス	やさしい	コミュニティバス「Bーぐる」の料金は100円で、運行時間は20分間隔である。	料金は100円で、運行時間は20分間隔です	交通（区公式ページ）		https://www.city.bunkyo.lg.jp/b014/p003995.html	f-koutsu-top.txt
+f42	交通・コミュニティバス	ふつう	コミュニティバス「Bーぐる」の一日券は、大人・小人とも300円である。	大人・小人   300 円	文京区コミュニティバス「Bーぐる」の概要（資料3）	4	https://www.city.bunkyo.lg.jp/documents/1099/siryou3-gaiyou.pdf	f-bguru-gaiyou.txt
+f43	交通・コミュニティバス	ふつう	コミュニティバス「Bーぐる」の一ヶ月券は、大人・小人とも3,000円である。	大人・小人  3,000 円	文京区コミュニティバス「Bーぐる」の概要（資料3）	4	https://www.city.bunkyo.lg.jp/documents/1099/siryou3-gaiyou.pdf	f-bguru-gaiyou.txt
+f44	交通・コミュニティバス	ふつう	コミュニティバス「Bーぐる」の第一路線は、平成19年（2007年）4月26日に開業した。	平成19 年4 月26 日 第一路線開業後	文京区コミュニティバス「Bーぐる」の概要（資料3）	5	https://www.city.bunkyo.lg.jp/documents/1099/siryou3-gaiyou.pdf	f-bguru-gaiyou.txt
+f45	川・公園	やさしい	江戸川公園の入口には、大井玄洞氏の功績をたたえる胸像が建てられている。	公園の入口には、大井玄洞氏の功績をたたえて胸像が建てられています	水と緑の関口コース（文京区観光ガイド作成パンフレット）	1	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f46	川・散策	ふつう	「水と緑の関口コース」は、全行程約2.5km、約2時間30分のコースである。	＜コース 全行程約2.5km、約2 時間30 分＞	水と緑の関口コース（文京区観光ガイド作成パンフレット）	4	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f47	川・神田川	やさしい	神田川は、たびたび洪水を起こし周囲の人々を悩ませていた。	神田川は、たびたび洪水を起こし周囲の人々を悩ませていました	水と緑の関口コース（文京区観光ガイド作成パンフレット）	1	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt
+f48	道路・区道	難しい	区が管理する道路には、道路台帳平面図で「区道○○号」という名称が記載される。	道路台帳平面図では、文京区が管理している道路には「区道○○号」というように名称が記載される	よくある質問（道路・公園）（区公式ページ）		https://www.city.bunkyo.lg.jp/b003/p007490.html	f-road-faq.txt
+f49	川・水防	ふつう	水防サイレンの警戒水位とは、降雨等によって水かさが増し、河川氾濫のおそれがある水位である。	降雨等によって水かさが増し、河川氾濫のおそれがある水位	水害への備え（区公式ページ、更新2026年7月31日）		https://www.city.bunkyo.lg.jp/b009/p000016.html	f-suigai-sonae.txt
+f50	公園・文化財	やさしい	肥後細川庭園は、日本の歴史公園100選に選ばれている。	日本の歴史公園100 選「肥後細川庭園」	水と緑の関口コース（文京区観光ガイド作成パンフレット）	3	https://www.city.bunkyo.lg.jp/documents/3893/sekiguchicourse.pdf	f-sekiguchi-course.txt

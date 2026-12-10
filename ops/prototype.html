@@ -1,0 +1,270 @@
+<title>ぶんきょうくみんけんてい</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&family=Klee+One:wght@400;600&display=swap">
+<style>
+/* layout: one paper sheet, centered column, hand-drawn boxes that wobble */
+:root{
+  --paper:#fffdf6; --ink:#2b2a28; --pencil:#7c8aa0; --line:#cfd6e2;
+  --green:#4caf6d; --red:#e0665a; --yellow:#f4d35e; --soft:#f1f6ee;
+  --dp:'Yomogi','Klee One','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif;
+  --bd:'Klee One','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#2a2f33; --ink:#f3efe4; --pencil:#aab4c2; --line:#4b5560;
+  --green:#6fcf8f; --red:#f08a7e; --yellow:#f7df7a; --soft:#343c3a; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#2a2f33; --ink:#f3efe4; --pencil:#aab4c2; --line:#4b5560;
+  --green:#6fcf8f; --red:#f08a7e; --yellow:#f7df7a; --soft:#343c3a; color-scheme:dark }
+
+body{background:var(--paper);color:var(--ink);font-family:var(--bd);
+  background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:24px 48px;min-height:100%;line-height:1.7}
+.wrap{max-width:520px;margin:0 auto;display:grid;gap:22px}
+h1,h2,.dp{font-family:var(--dp);text-wrap:balance}
+h1{font-size:2.1rem;margin:0;line-height:1.2;transform:rotate(-1.5deg)}
+h1 small{display:block;font-size:.95rem;color:var(--pencil);transform:rotate(1deg)}
+.box{border:2.5px solid var(--ink);background:var(--paper);padding:18px 18px;
+  border-radius:255px 15px 225px 15px/15px 225px 15px 255px;position:relative}
+.box.soft{background:var(--soft)}
+.tape{position:absolute;top:-10px;left:22px;width:70px;height:20px;background:var(--yellow);
+  opacity:.8;transform:rotate(-6deg);border-radius:2px}
+.levels{display:grid;gap:10px}
+.lv{display:flex;align-items:center;gap:12px;border:2.5px solid var(--ink);background:var(--paper);
+  padding:12px 14px;font-family:var(--dp);font-size:1.25rem;cursor:pointer;color:var(--ink);text-align:left;
+  border-radius:15px 255px 15px 225px/225px 15px 255px 15px;transition:transform .12s}
+.lv:nth-child(even){border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+.lv:hover,.lv:focus-visible{transform:rotate(-1deg) scale(1.02);outline:none;background:var(--soft)}
+.lv .num{font-size:1.9rem;line-height:1;min-width:2.2em}
+.lv .sub{font-family:var(--bd);font-size:.85rem;color:var(--pencil);display:block}
+.lv[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.q{font-size:1.2rem;line-height:2;margin:0 0 14px}
+ruby rt{font-size:.55em;color:var(--pencil)}
+.qnum{font-family:var(--dp);color:var(--pencil);font-size:1rem;margin:0 0 6px}
+.choices{display:grid;gap:10px}
+.ch{border:2.5px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--bd);font-size:1.1rem;
+  padding:11px 14px;text-align:left;cursor:pointer;display:flex;gap:10px;align-items:center;
+  border-radius:12px 200px 12px 180px/180px 12px 200px 12px}
+.ch:nth-child(2){border-radius:200px 12px 180px 12px/12px 180px 12px 200px}
+.ch:hover,.ch:focus-visible{background:var(--soft);outline:none}
+.ch .mk{font-family:var(--dp);min-width:1.6em;color:var(--pencil)}
+.ch.ok{border-color:var(--green);background:color-mix(in srgb,var(--green) 18%,var(--paper))}
+.ch.ng{border-color:var(--red);background:color-mix(in srgb,var(--red) 18%,var(--paper))}
+.ch[disabled]{cursor:default}
+.judge{display:flex;align-items:center;gap:14px;margin-top:14px;font-family:var(--dp);font-size:1.3rem}
+.judge svg{width:64px;height:64px;flex:none}
+.judge .exp{font-family:var(--bd);font-size:.95rem;color:var(--pencil);line-height:1.5}
+.btn{border:2.5px solid var(--ink);background:var(--ink);color:var(--paper);font-family:var(--dp);font-size:1.15rem;
+  padding:10px 22px;cursor:pointer;border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.btn:focus-visible{outline:3px dashed var(--pencil);outline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{display:flex;gap:4px;margin-bottom:10px}
+.bar i{flex:1;height:8px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper)}
+.bar i.on{background:var(--green)}.bar i.off{background:var(--red)}
+.result{text-align:center}
+.result .big{font-family:var(--dp);font-size:2.4rem;line-height:1.2;margin:4px 0}
+.result .score{font-size:1.1rem;color:var(--pencil)}
+.cert{border:3px double var(--ink);padding:22px 16px;text-align:center;background:var(--paper);
+  font-family:var(--dp);line-height:1.8;transform:rotate(.6deg);margin-top:16px}
+.cert .t{font-size:1.7rem}.cert .n{font-size:1.4rem;border-bottom:2px solid var(--ink);display:inline-block;padding:0 1em;min-width:6em}
+.cert .seal{display:inline-block;width:58px;height:58px;border:3px solid var(--red);border-radius:50%;color:var(--red);
+  font-size:.85rem;line-height:1.1;display:inline-flex;align-items:center;justify-content:center;transform:rotate(-12deg);margin-top:6px}
+input[type=text]{font-family:var(--bd);font-size:1.05rem;padding:8px 10px;border:2.5px solid var(--ink);background:var(--paper);color:var(--ink);
+  border-radius:12px 200px 12px 180px/180px 12px 200px 12px;min-width:0;flex:1}
+.note{font-size:.85rem;color:var(--pencil)}
+footer{font-size:.85rem;color:var(--pencil);text-align:center}
+.shake{animation:sh .35s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}.lv,.btn{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>ぶんきょうくみんけんてい<small>ごうかくしても なにも もらえません</small></h1>
+  </header>
+
+  <section id="home" class="box">
+    <div class="tape"></div>
+    <h2 class="dp" style="margin:0 0 10px;font-size:1.3rem">なんきゅうを うける？</h2>
+    <div class="levels" id="levels"></div>
+    <p class="note" style="margin:14px 0 0">もんだいは ぜんぶ 3たく。10もんちゅう 7もん せいかいで ごうかく。<br>1きゅうだけは 10もん ぜんぶ せいかいしないと ごうかくに なりません。</p>
+  </section>
+
+  <section id="quiz" class="box" hidden>
+    <div class="bar" id="bar"></div>
+    <p class="qnum" id="qnum"></p>
+    <p class="q" id="qtext"></p>
+    <div class="choices" id="choices"></div>
+    <div id="judge"></div>
+    <div class="row" style="margin-top:16px;justify-content:flex-end">
+      <button class="btn" id="next" hidden>つぎへ</button>
+    </div>
+  </section>
+
+  <section id="result" class="box soft result" hidden>
+    <p class="score" id="rlevel"></p>
+    <p class="big" id="rbig"></p>
+    <p class="score" id="rscore"></p>
+    <p id="rmsg" style="margin:6px 0 0"></p>
+    <div class="row" style="margin-top:14px">
+      <input type="text" id="name" placeholder="なまえ（なくてもOK）" maxlength="20">
+      <button class="btn ghost" id="mkcert">しょうじょうを だす</button>
+    </div>
+    <div id="cert" class="cert" hidden></div>
+    <div class="row" style="margin-top:12px;justify-content:center"><button class="btn ghost" id="share" type="button"></button></div>
+    <div class="row" style="margin-top:16px;justify-content:center">
+      <button class="btn ghost" id="retry">もういちど</button>
+      <button class="btn" id="back">きゅうを えらぶ</button>
+    </div>
+    <p class="note" style="margin-top:12px">しょうじょうは スクリーンショットで ほぞんしてね</p>
+  </section>
+
+  <footer>1きゅう ごうかくしゃ：いまのところ 0にん<br>つくったひと：ぶんきょうくの どこかの だれか</footer>
+</div>
+
+<script>
+// ---- もんだい -------------------------------------------------
+// 書き方： 漢字[ふりがな]  →  ルビになる。 a = 正解の番号（0,1,2）
+const DATA = {
+  5: { name:"5きゅう", sub:"ひっこして きたばかり", fixed:true, pass:7, q:[
+    {t:"文京区[ぶんきょうく]は どこに ある？", c:["東京[とうきょう]","大阪[おおさか]","宇宙[うちゅう]"], a:0, e:"とうきょうの まんなかへん。"},
+    {t:"文京区[ぶんきょうく]に ある、丸[まる]い屋根[やね]の 大[おお]きな 建物[たてもの]は？", c:["東京[とうきょう]ドーム","東京[とうきょう]タワー","プリン"], a:0, e:"やきゅうを する ところ。"},
+    {t:"東京[とうきょう]ドームの となりに ある 遊園地[ゆうえんち]は？", c:["東京[とうきょう]ドームシティ","ディズニーランド","学校[がっこう]"], a:0, e:"かんらんしゃも ある。"},
+    {t:"文京区役所[ぶんきょうくやくしょ]が 入[はい]っている、とても 高[たか]い 建物[たてもの]は？", c:["シビックセンター","コンビニ","お城[しろ]"], a:0, e:"うえには ただで はいれる てんぼうだいが ある。"},
+    {t:"文京区[ぶんきょうく]に ある、日本[にほん]で いちばん 有名[ゆうめい]な 大学[だいがく]は？", c:["東京大学[とうきょうだいがく]","ハンバーガー大学[だいがく]","ひみつ"], a:0, e:"あかい もんが ある。"},
+    {t:"文京区[ぶんきょうく]の 坂[さか]は？", c:["いっぱい ある","ぜんぜん ない","ときどき 消[き]える"], a:0, e:"あるくと あしが つよくなる。"},
+    {t:"文京区[ぶんきょうく]の 「区[く]の花[はな]」は？", c:["ツツジ","ヒマワリ","バナナ"], a:0, e:"ねづじんじゃの つつじが ゆうめい。"},
+    {t:"文京区[ぶんきょうく]の となりに 「ない」のは？", c:["千代田区[ちよだく]","台東区[たいとうく]","アメリカ"], a:2, e:"アメリカは うみの むこう。"},
+    {t:"文京区[ぶんきょうく]を 走[はし]っている、小[ちい]さくて かわいい 電車[でんしゃ]は？", c:["都電荒川線[とでんあらかわせん]","新幹線[しんかんせん]","馬[うま]"], a:0, e:"みちの うえを はしる。"},
+    {t:"「文京[ぶんきょう]」の 「文[ぶん]」は、どういう 意味[いみ]？", c:["べんきょう","ハチの 音[おと]","ぶんぶんまる"], a:0, e:"「ふみの みやこ」とも いう。"}
+  ]},
+  4: { name:"4きゅう", sub:"すんで 1ねんくらい", fixed:true, pass:7, q:[
+    {t:"文京区[ぶんきょうく]に ある JRの駅[えき]は いくつ？", c:["ゼロ","3つ","100"], a:0, e:"すいどうばしも こまごめも、じつは くの そと。"},
+    {t:"区役所[くやくしょ]の すぐ下[した]に ある 駅[えき]は？", c:["後楽園[こうらくえん]・春日[かすが]","東京[とうきょう]","宇宙[うちゅう]ステーション"], a:0, e:"ちかてつが 4ろせん。"},
+    {t:"シビックセンターの 展望[てんぼう]ラウンジに 入[はい]るには？", c:["ただ","1000円[えん]","あいことば"], a:0, e:"25かい。エレベーターで のぼれる。"},
+    {t:"ツツジで 有名[ゆうめい]な 神社[じんじゃ]は？", c:["根津神社[ねづじんじゃ]","明治神宮[めいじじんぐう]","ハチ神社[じんじゃ]"], a:0, e:"4〜5がつは つつじまつり。"},
+    {t:"春[はる]に 桜並木[さくらなみき]が きれいな 坂[さか]は？", c:["播磨坂[はりまざか]","富士山[ふじさん]","すべり台[だい]"], a:0, e:"さくらまつりも ここ。"},
+    {t:"文京区[ぶんきょうく]に ゆかりの ある 作家[さっか]で、「吾輩[わがはい]は猫[ねこ]である」を 書[か]いたのは？", c:["夏目漱石[なつめそうせき]","ドラえもん","おとなりさん"], a:0, e:"ねこの いえの あとが ある。"},
+    {t:"6月[がつ]に あじさいまつりを する 神社[じんじゃ]は？", c:["白山神社[はくさんじんじゃ]","東京[とうきょう]ドーム","コンビニ"], a:0, e:"ぶんきょう はなの ごだいまつりの ひとつ。"},
+    {t:"東大[とうだい]の 有名[ゆうめい]な 赤[あか]い門[もん]の 名前[なまえ]は？", c:["赤門[あかもん]","青門[あおもん]","自動[じどう]ドア"], a:0, e:"そのまんま。"},
+    {t:"文京区[ぶんきょうく]の 広[ひろ]さは、23区[く]の 中[なか]で？", c:["小[ちい]さいほう","いちばん 大[おお]きい","毎年[まいとし] かわる"], a:0, e:"23くちゅう 20ばんめ。ちいさい。"},
+    {t:"文京区[ぶんきょうく]の 「区[く]の木[き]」は？", c:["イチョウ","ヤシ","クリスマスツリー"], a:0, e:"あきに きいろく なる。"}
+  ]},
+  3: { name:"3きゅう", sub:"すんで すうねん", fixed:true, pass:7, q:[
+    {t:"文京区[ぶんきょうく]の コミュニティバスの 名前[なまえ]は？", c:["Bーぐる","ぶんぶん号[ごう]","ドームくん"], a:0, e:"ちいさい みどりの バス。"},
+    {t:"六義園[りくぎえん]で 有名[ゆうめい]な 桜[さくら]は？", c:["しだれ桜[ざくら]","ソメイヨシノ","ハナミズキ"], a:0, e:"よるの ライトアップも ある。"},
+    {t:"「谷根千[やねせん]」の うち、文京区[ぶんきょうく]なのは？", c:["根津[ねづ]と 千駄木[せんだぎ]","谷中[やなか]","ぜんぶ"], a:0, e:"やなかは たいとうく。"},
+    {t:"「文京花[ぶんきょうはな]の 五大[ごだい]まつり」に 入[はい]って「いない」のは？", c:["ひまわり","あじさい","菊[きく]"], a:0, e:"うめ・さくら・つつじ・あじさい・きく。"},
+    {t:"小石川植物園[こいしかわしょくぶつえん]は、だれの もの？", c:["東京大学[とうきょうだいがく]","文京区[ぶんきょうく]","植物[しょくぶつ]"], a:0, e:"せいしきには とうだいの ふぞく しせつ。"},
+    {t:"教育[きょういく]の森公園[もりこうえん]は、昔[むかし] なんだった？", c:["大学[だいがく]","遊園地[ゆうえんち]","海[うみ]"], a:0, e:"とうきょうきょういくだいがく（いまの つくばだいがく）の あと。"},
+    {t:"2月[がつ]に 湯島天神[ゆしまてんじん]で やる まつりは？", c:["梅[うめ]まつり","雪[ゆき]まつり","豆[まめ]まつり"], a:0, e:"じゅけんせいが いっぱい。"},
+    {t:"受験[じゅけん]で 有名[ゆうめい]な 区立小[くりつしょう]「3S1K」の Kは？", c:["窪町[くぼまち]","神田[かんだ]","カツカレー"], a:0, e:"Sは せいし・せんだぎ・しょうわ。"},
+    {t:"文京区[ぶんきょうく]の 人口[じんこう]は だいたい？", c:["約[やく]23万人[まんにん]","約[やく]2万人[まんにん]","約[やく]2300万人[まんにん]"], a:0, e:"とうきょうどーむ 4こぶんくらい。"},
+    {t:"文京区議会[ぶんきょうくぎかい]の 議員[ぎいん]は 何人[なんにん]？", c:["34人[にん]","3人[にん]","340人[にん]"], a:0, e:"ぜんいんの なまえを いえたら 2きゅう。"}
+  ]},
+  2: { name:"2きゅう", sub:"ガチの くみん", fixed:true, pass:7, q:[
+    {t:"文京区[ぶんきょうく]の 面積[めんせき]は？", c:["11.29km²","21.29km²","31.29km²"], a:0, e:"23くの 1.8%。"},
+    {t:"有権者[ゆうけんしゃ]10万人以上[まんにんいじょう]の 自治体[じちたい]で、参院選[さんいんせん]の 投票率[とうひょうりつ]が 全国[ぜんこく]1位[い]に なったのは？", c:["2022年[ねん]","2016年[ねん]","なった ことは ない"], a:0, e:"65.10%。"},
+    {t:"文京区[ぶんきょうく]の 人口密度[じんこうみつど]は 23区[く]で 何位[なんい]くらい？", c:["6位[い]","16位[い]","23位[い]"], a:0, e:"ちいさいのに ひとが おおい。"},
+    {t:"文京区[ぶんきょうく]は、どの 2つの 区[く]が 合併[がっぺい]して できた？", c:["小石川区[こいしかわく]と 本郷区[ほんごうく]","根津区[ねづく]と 湯島区[ゆしまく]","後楽園区[こうらくえんく]と 東大区[とうだいく]"], a:0, e:"1947ねん。"},
+    {t:"区[く]の木[き]「イチョウ」は、どうやって 決[き]まった？", c:["区民[くみん]の 公募[こうぼ]","区長[くちょう]の 好[この]み","ジャンケン"], a:0, e:"しょうわ49ねんに こうぼ。"},
+    {t:"文京区[ぶんきょうく]の 紋章[もんしょう]は、何[なに]を 図案化[ずあんか] した？", c:["「文[ぶん]」の 字[じ]","イチョウの 葉[は]","東京[とうきょう]ドーム"], a:0, e:"しょうわ26ねん せいてい。"},
+    {t:"文京区[ぶんきょうく]の シンボルマークを デザイン したのは？", c:["野老朝雄[ところあさお]","岡本太郎[おかもとたろう]","区長[くちょう]"], a:0, e:"とうきょう2020 エンブレムの ひと。くみん。"},
+    {t:"文京区[ぶんきょうく]に 接[せっ]して「いない」区[く]は？", c:["中央区[ちゅうおうく]","北区[きたく]","荒川区[あらかわく]"], a:0, e:"せっしているのは ちよだ・しんじゅく・としま・たいとう・きた・あらかわ。"},
+    {t:"文京区[ぶんきょうく]が 「文[ふみ]の京[みやこ]」と 名乗[なの]るとき、めざす 将来像[しょうらいぞう]は？", c:["歴史[れきし]と文化[ぶんか]と緑[みどり]に 育[はぐく]まれた、みんなが 主役[しゅやく]の まち","日本一[にほんいち] 高[たか]い まち","坂[さか]を ぜんぶ 平[たい]らに する まち"], a:0, e:"くの きほんこうそうの ことば。"},
+    {t:"区役所[くやくしょ]の 職員数[しょくいんすう]は だいたい？", c:["約[やく]2000人[にん]","約[やく]200人[にん]","約[やく]2万人[まんにん]"], a:0, e:"れいわ4ねん じてんで 2,009にん。"}
+  ]},
+  1: { name:"1きゅう", sub:"かちょうでも なやむ（ごうかくしゃ 0にん）", fixed:false, pass:10, q:[
+    {t:"区[く]の木[き]・花[はな]を 公募[こうぼ]したのは 昭和[しょうわ]何年[なんねん]？", c:["49年[ねん]","39年[ねん]","59年[ねん]"], a:0, e:"9がつから 12がつに こうぼ。"},
+    {t:"文京区[ぶんきょうく]シンボルマークの 制定日[せいていび]は？", c:["平成[へいせい]29年[ねん]3月[がつ]15日[にち]","平成[へいせい]29年[ねん]4月[がつ]1日[にち]","平成[へいせい]28年[ねん]3月[がつ]15日[にち]"], a:0, e:"くせい 70ねんの きねん。"},
+    {t:"「文京[ぶんきょう]」という 区名[くめい]は、だれの アイデア？", c:["両区役所[りょうくやくしょ]の 職員公募[しょくいんこうぼ]と 統合交渉委員[とうごうこうしょういいん]","当時[とうじ]の 都知事[とちじ]","国[くに]"], a:0, e:"りょうほうから「ぶんきょう」が でた。"},
+    {t:"2022年[ねん]参院選[さんいんせん]、文京区[ぶんきょうく]の 投票率[とうひょうりつ]は？", c:["65.10%","65.01%","60.15%"], a:0, e:"ぜんこく 1い。"},
+    {t:"文京区[ぶんきょうく]の 面積[めんせき]は 23区中[くちゅう]、大[おお]きい ほうから 何位[なんい]？", c:["20位[い]","19位[い]","21位[い]"], a:0, e:"したから 4ばんめ。"},
+    {t:"区[く]の 職員数[しょくいんすう]（令和[れいわ]4年[ねん]4月[がつ]1日[にち]）は？", c:["2,009人[にん]","1,009人[にん]","3,009人[にん]"], a:0, e:"くの さいようせつめいかいの しりょうより。"},
+    {t:"区[く]が 緑地実態調査[りょくちじったいちょうさ]を 始[はじ]めたのは 昭和[しょうわ]何年[なんねん]？", c:["49年[ねん]","55年[ねん]","平成[へいせい]10年[ねん]"], a:0, e:"くの き・はなと おなじ ねん。"},
+    {t:"文京区一[ぶんきょうくいち]の 巨木[きょぼく]の 樹種[じゅしゅ]は？", c:["クスノキ","イチョウ","ソメイヨシノ"], a:0, e:"だい8じ りょくちじったいちょうさ ほうこくしょ より。"},
+    {t:"文京区[ぶんきょうく]の 紋章[もんしょう]が 制定[せいてい]されたのは 昭和[しょうわ]26年[ねん]の？", c:["3月[がつ]1日[にち]","4月[がつ]1日[にち]","5月[がつ]5日[にち]"], a:0, e:"くかと いっしょに こうぼ。"},
+    {t:"文京区[ぶんきょうく]の 人口[じんこう]は 23区中[くちゅう] 何位[なんい]（2019年[ねん]）？", c:["19位[い]","9位[い]","23位[い]"], a:0, e:"めんせき 20い、じんこう 19い、みつど 6い。"}
+  ]}
+};
+const TITLE={5:"5きゅうくみん",4:"4きゅうくみん",3:"3きゅうくみん",2:"2きゅうくみん",1:"いっきゅうくみん"};
+
+// ---- ルビ変換 ------------------------------------------------
+function ruby(s){
+  return s.replace(/([一-龥々〆ヵヶ]+)\[([^\]]+)\]/g,'<ruby>$1<rt>$2</rt></ruby>');
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+// ---- がめん ---------------------------------------------------
+const $=id=>document.getElementById(id);
+const home=$('home'),quiz=$('quiz'),result=$('result');
+let cur=null, idx=0, hits=[], order=[];
+
+function buildLevels(){
+  const box=$('levels'); box.innerHTML='';
+  [5,4,3,2,1].forEach(n=>{
+    const d=DATA[n]; const b=document.createElement('button'); b.className='lv'; b.type='button';
+    b.innerHTML=`<span class="num">${n}</span><span>${d.name}<span class="sub">${d.sub}</span></span>`;
+    if(!d.q.length) b.disabled=true;
+    b.addEventListener('click',()=>start(n)); box.appendChild(b);
+  });
+}
+function start(n){
+  cur=n; idx=0; hits=[];
+  order=DATA[n].fixed? DATA[n].q.map((_,i)=>i) : shuffle(DATA[n].q.map((_,i)=>i)).slice(0,10);
+  home.hidden=true; result.hidden=true; quiz.hidden=false; show();
+  window.scrollTo({top:0});
+}
+function show(){
+  const q=DATA[cur].q[order[idx]];
+  $('bar').innerHTML=order.map((_,i)=>`<i class="${i<hits.length?(hits[i]?'on':'off'):''}"></i>`).join('');
+  $('qnum').textContent=`${DATA[cur].name}　だい${idx+1}もん`;
+  $('qtext').innerHTML=ruby(q.t);
+  const marks=['あ','い','う'];
+  $('choices').innerHTML=q.c.map((c,i)=>`<button class="ch" type="button" data-i="${i}"><span class="mk">${marks[i]}</span><span>${ruby(c)}</span></button>`).join('');
+  $('judge').innerHTML=''; $('next').hidden=true;
+  document.querySelectorAll('.ch').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.i)));
+}
+const MARU=`<svg viewBox="0 0 64 64" fill="none" stroke="var(--green)" stroke-width="6" stroke-linecap="round"><path d="M33 9c-14 1-24 12-23 25 1 12 11 21 23 21 13 0 23-11 22-24C54 19 45 10 34 9"/></svg>`;
+const BATSU=`<svg viewBox="0 0 64 64" fill="none" stroke="var(--red)" stroke-width="6" stroke-linecap="round"><path d="M14 12l37 40M50 13L13 51"/></svg>`;
+function answer(i){
+  const q=DATA[cur].q[order[idx]]; const ok=i===q.a; hits.push(ok);
+  document.querySelectorAll('.ch').forEach((b,k)=>{ b.disabled=true; if(k===q.a)b.classList.add('ok'); else if(k===i)b.classList.add('ng'); });
+  const words=ok?['せいかい','やるね','さすが','まる'] : ['ざんねん','おしい','うーん','ばつ'];
+  $('judge').innerHTML=`<div class="judge ${ok?'':'shake'}">${ok?MARU:BATSU}<div><div>${words[Math.floor(Math.random()*words.length)]}</div><div class="exp">${q.e}</div></div></div>`;
+  $('bar').children[idx].className=ok?'on':'off';
+  $('next').hidden=false; $('next').textContent= idx===order.length-1?'けっかを みる':'つぎへ'; $('next').focus();
+}
+$('next').addEventListener('click',()=>{ idx++; if(idx<order.length) show(); else finish(); });
+
+function finish(){
+  const d=DATA[cur], s=hits.filter(Boolean).length, pass=s>=d.pass;
+  quiz.hidden=true; result.hidden=false; $('cert').hidden=true;
+  $('rlevel').textContent=`ぶんきょうくみんけんてい ${d.name}`;
+  $('rbig').textContent=pass?'ごうかく！':'ふごうかく…';
+  $('rscore').textContent=`10もんちゅう ${s}もん せいかい（ごうかくは ${d.pass}もん から）`;
+  const msg= pass? `きょうから あなたは「${TITLE[cur]}」を なのれます。` + (s===10?' ぜんもん せいかい。':' なにも もらえませんが。')
+    : (s>=5?'あと すこし。きょうは「くみんけんしゅうせい」。':'ひっこして きたばかり？ きょうは「くみんけんしゅうせい」。');
+  $('rmsg').textContent=msg; $('mkcert').textContent=pass?'ごうかくしょうを だす':'うけたしょうを だす';
+  $('share').textContent=pass?`「わたしは ${TITLE[cur]}です」を コピー`:'「くみんけんしゅうせいに なりました」を コピー';
+  $('share').onclick=()=>{
+    const text=pass?`わたしは ぶんきょうくみんけんてい ${d.name}に ごうかくした ${TITLE[cur]}です（${s}/10）#ぶんきょうくみんけんてい`
+      :`ぶんきょうくみんけんてい ${d.name}を うけて くみんけんしゅうせいに なりました（${s}/10）#ぶんきょうくみんけんてい`;
+    navigator.clipboard.writeText(text).then(()=>{$('share').textContent='コピーした！'}).catch(()=>{ $('share').textContent=text; });
+  };
+  window.scrollTo({top:0});
+}
+$('mkcert').addEventListener('click',()=>{
+  const d=DATA[cur], s=hits.filter(Boolean).length, pass=s>=d.pass;
+  const name=($('name').value||'なまえなし').replace(/[<>&]/g,'');
+  const today=new Date(); const ds=`${today.getFullYear()}ねん ${today.getMonth()+1}がつ ${today.getDate()}にち`;
+  $('cert').innerHTML=`<div class="t">${pass?'ごうかくしょう':'うけたしょう'}</div><div class="n">${name} どの</div>
+  <div>${pass?`あなたを「${TITLE[cur]}」と みとめます`:`あなたは ${d.name}に ちょうせん しました`}<br>（${s}／10）</div>
+  <div style="font-size:.9rem;color:var(--pencil)">${ds}　ぶんきょうくみんけんてい じむきょく</div><div class="seal">けん<br>てい</div>`;
+  $('cert').hidden=false; $('cert').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('retry').addEventListener('click',()=>start(cur));
+$('back').addEventListener('click',()=>{ result.hidden=true; home.hidden=false; window.scrollTo({top:0}); });
+buildLevels();
+</script>

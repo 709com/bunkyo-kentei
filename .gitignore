@@ -1,8 +1,5 @@
-# 内部の運用文書は公開リポジトリに入れない（先生の決定 2026-10-26）
-ops/
-.claude/
-CLAUDE.md
-DECISIONS.md
+# 2026-12-10 先生の決定：内部の運用文書（ops/・.claude/・CLAUDE.md・DECISIONS.md）もリポジトリに入れる（クラウドで作業するため）
+# サイトには出さない設定は _config.yml の exclude
 __pycache__/
 *.pyc
 .env

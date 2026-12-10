@@ -1,0 +1,8 @@
+# GitHub Pages の設定：作業用の文書をサイト（bunkyo-kentei.jp）に出さない
+exclude:
+  - ops
+  - scripts
+  - CLAUDE.md
+  - DECISIONS.md
+  - README.md
+  - .github

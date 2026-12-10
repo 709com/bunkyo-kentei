@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>キャラクター案</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&family=Klee+One:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.cand{display:grid;gap:10px}
+.cand .big svg{width:120px;height:120px}
+.cand .scenes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cand .scenes .chara svg{width:48px;height:48px}
+.cand .scenes .bubble{font-size:.85rem}
+.cand p{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>キャラクター案<small>どれか ひとつ えらんでください</small></h1>
+  <div id="list" class="wrap"></div>
+  <p class="note">どれも オリジナル。区の しょうちょう・シンボルマーク・きぞんの キャラクターとは かんけい ありません。</p>
+</div>
+<script src="../assets/chara.js"></script>
+<script>
+const notes = {
+  enpitsu: "「ふみの みやこ」＝べんきょうの まち から。ノートの みためと いちばん なじむ。ごうかくしょうの すみにも あう。",
+  ichou: "区の木の イチョウを モチーフに した はっぱ。区っぽさは いちばん つよいが、区の こうしきと まちがわれない ように ちゅうい が いる。",
+  neko: "なつめそうせきの「ねこの いえ」と、坂の おおい まち から。さかみちに すわった ねこ。ゆるさは いちばん。"
+};
+const scenes = [["home","なんきゅうに する？"],["ok","せいかい！"],["ng","どんまい"],["pass","おめでとう！"]];
+const box = document.getElementById("list");
+Object.entries(window.KENTEI_CHARAS).forEach(([k, c], i) => {
+  const s = document.createElement("section"); s.className = "box cand";
+  s.innerHTML = `<div class="tape"></div><h2>${"ABC"[i]}あん：${c.name}</h2>
+    <div class="chara big">${c.svg}<span class="bubble">なにも もらえないよ</span></div>
+    <p>${notes[k]}</p>
+    <div class="scenes">${scenes.map(([, t]) => `<div class="chara">${c.svg}<span class="bubble">${t}</span></div>`).join("")}</div>`;
+  box.appendChild(s);
+});
+</script>
+</body>
+</html>
