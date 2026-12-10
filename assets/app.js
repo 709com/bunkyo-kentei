@@ -74,14 +74,23 @@ function confetti(n, x, y, gold) {
 const at = el => { const r = el.getBoundingClientRect(); return [(r.left + r.width / 2) / innerWidth, (r.top + r.height / 2) / innerHeight]; };
 
 // スタンプ帳：合格した級と、全問正解（金）。このスマホの中だけに残す
+// 端末に残した値は、そのまま画面に入れない。"g"（金）か "p"（合格）だけに丸める
+function readStamps() {
+  const raw = getJ("kentei_stamps", {}), st = {};
+  [5, 4, 3, 2, 1].forEach(n => { if (raw[n] === "g" || raw[n] === "p") st[n] = raw[n]; });
+  // スタンプ帳ができる前に合格していた人：いまの称号の級だけ、合格のスタンプを補う
+  const best = Number(store.get("kentei_best"));
+  if (best >= 1 && best <= 5 && !st[best]) st[best] = "p";
+  return st;
+}
 function renderStamps(fresh) {
-  const st = getJ("kentei_stamps", {}), box = $("stamps"); if (!box) return;
+  const st = readStamps(), box = $("stamps"); if (!box) return;
   if (!Object.keys(st).length) { box.hidden = true; return; }
   box.hidden = false;
   const got = [5, 4, 3, 2, 1].filter(n => st[n]).length, gold = [5, 4, 3, 2, 1].filter(n => st[n] === "g").length;
   box.innerHTML = `<p class="cap">${ruby(`スタンプ帳[ちょう]　${got} ／ 5（金[きん] ${gold}）`)}</p><ol>` + [5, 4, 3, 2, 1].map(n => {
     const s = st[n], label = s === "g" ? "全問正解" : s ? "合格" : "まだ";
-    return `<li><span class="stamp ${s || ""}${fresh === n ? " fresh" : ""}" aria-label="${n}級 ${label}"><span aria-hidden="true"><b>${n}${ruby("級[きゅう]")}</b>${s === "g" ? "金" : s ? "合格" : ""}</span></span></li>`;
+    return `<li><span class="stamp ${s || ""}${fresh === n ? " fresh" : ""}" role="img" aria-label="${n}級 ${label}"><span aria-hidden="true"><b>${n}${ruby("級[きゅう]")}</b>${s === "g" ? "金" : s ? "合格" : ""}</span></span></li>`;
   }).join("") + "</ol>";
 }
 // 今日の一問に答えた日が、何日つづいているか
@@ -90,8 +99,9 @@ function renderDays(justNow) {
   const el = $("im-days"); if (!el) return;
   const s = getJ("kentei_days", {}), today = jstDate(), n = Number(s.n) || 0;
   let t = "";
-  if (s.last === today && n >= 1) t = n >= 2 ? `<b>${n}</b>${ruby("日[にち]れんぞく。")}` : ruby("今日[きょう]の分[ぶん]は 済[す]み。あしたも来[く]ると 2日[ふつか]れんぞく。");
-  else if (s.last === dayBefore(today) && n >= 1) t = ruby(`きのうまで ${n}日[にち]れんぞく。今日[きょう]も答[こた]えると `) + `<b>${n + 1}</b>${ruby("日[にち]。")}`;
+  // 「2日」「3日」は読みが変わるので、「日目[にちめ]」で数える
+  if (s.last === today && n >= 1) t = n >= 2 ? ruby("れんぞく ") + `<b>${n}</b>${ruby("日目[にちめ]。")}` : ruby("今日[きょう]の分[ぶん]は 済[す]み。あしたも来[く]ると れんぞく ") + `<b>2</b>${ruby("日目[にちめ]。")}`;
+  else if (s.last === dayBefore(today) && n >= 1) t = ruby(n >= 2 ? `きのうで れんぞく ${n}日目[にちめ]。今日[きょう]も答[こた]えると ` : "きのうも 答[こた]えた。今日[きょう]も答[こた]えると れんぞく ") + `<b>${n + 1}</b>${ruby("日目[にちめ]。")}`;
   el.hidden = !t; el.innerHTML = t;
   if (justNow && t && s.last === today && n >= 2) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
 }
@@ -106,6 +116,7 @@ function markDay() {
 function say(elId, scene, extra) {
   const el = $(elId); if (!el) return;
   if (!CH) { el.hidden = true; return; }
+  el.hidden = false;
   el.innerHTML = `${CH.svg}<span class="bubble">${ruby(pick(LINES[scene] || [""]))}</span>`;
   el.setAttribute("aria-hidden", "true");
   el.classList.remove("hop");
@@ -276,11 +287,14 @@ function finish() {
   $("name").value = ""; $("name").disabled = false; $("nanoru").disabled = false; $("hp").value = "";
   setR("rlevel", `${KENTEI} ${L.name}`);
   const big = $("rbig"), res = $("result"), up = $("rup");
-  const before = Number(store.get("kentei_best")) || 9, stamps = getJ("kentei_stamps", {}), had = stamps[cur];
+  const before = Number(store.get("kentei_best")) || 9, stamps = readStamps(), had = stamps[cur];
   const rose = pass && cur < before, perfect = s === PER;
   up.hidden = true;
+  let shown = false;
   const reveal = () => {
+    if (shown) return; shown = true;
     res.classList.remove("rolling"); big.classList.remove("roll");
+    say("chara-home", pass ? "pass" : "fail", pass ? "hop" : "");
     big.innerHTML = ruby(pass ? "合格[ごうかく]！" : "不合格[ふごうかく]…");
     big.classList.remove("pop"); void big.offsetWidth; big.classList.add("pop");
     if (rose) {
@@ -295,9 +309,13 @@ function finish() {
   else {
     // 結果発表のため：数字がまわってから止まる
     res.classList.add("rolling"); big.classList.remove("pop"); big.classList.add("roll");
-    const t0 = performance.now(), mine = cur;
+    const t0 = performance.now(), mine = last;
+    $("chara-home").hidden = true;   // ためのあいだは、キャラクターに先に言わせない
+    // 画面を裏に回しても、かならず結果が出るようにする
+    setTimeout(() => { if (last === mine && !$("result").hidden) reveal(); }, 2200);
     (function spin(t) {
-      if (cur !== mine || $("result").hidden) { res.classList.remove("rolling"); return; }
+      if (shown) return;
+      if (last !== mine || $("result").hidden) { res.classList.remove("rolling"); return; }
       if (t - t0 > 1500) return reveal();
       big.textContent = `${Math.floor(Math.random() * 11)} ／ 10`;
       setTimeout(() => requestAnimationFrame(spin), 60 + (t - t0) / 12);
@@ -306,7 +324,7 @@ function finish() {
   setR("rscore", `10問中[もんちゅう] ${s}問[もん]正解[せいかい]（合格[ごうかく]は${L.pass}問[もん]から）`);
   setR("rmsg", pass
     ? `今日[きょう]からあなたは「${TITLE[cur]}」を名乗[なの]れます。` + (s === 10 ? "全問正解[ぜんもんせいかい]。" : "何[なに]ももらえませんが。")
-    : cur === 1 && s === 9 ? `あと1問[もん]でした。今日[きょう]は「${FAIL_TITLE}」。`
+    : cur === 1 && s === 9 ? `あと1問[もん]でした。今日[きょう]は「${FAIL_TITLE}」。`   // 1級だけ言い方を変える
     : s === L.pass - 1 ? `あと1問[もん]。今日[きょう]は「${FAIL_TITLE}」。`
     : (s >= 5 ? `あと少[すこ]し。今日[きょう]は「${FAIL_TITLE}」。` : `引[ひ]っ越[こ]してきたばかり？ 今日[きょう]は「${FAIL_TITLE}」。`));
   if (pass) {
@@ -327,7 +345,6 @@ function finish() {
       .catch(() => { $("copy").textContent = full; });
   };
   $("xpost").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(CFG.SITE_URL || location.href)}`;
-  say("chara-home", pass ? "pass" : "fail", pass ? "hop" : "");
   if (pass) {
     const best = Number(store.get("kentei_best")) || 9; if (cur < best) store.set("kentei_best", String(cur));
     const now = perfect ? "g" : "p";
