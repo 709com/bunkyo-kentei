@@ -339,10 +339,10 @@ function finish() {
   const text = shareText();
   setR("copy", pass ? `「私[わたし]は${TITLE[cur]}です」をコピー` : `「${FAIL_TITLE}になりました」をコピー`);
   $("copy").onclick = () => {
-    const full = `${text} ${CFG.SITE_URL || location.href}`;
+    const full = `${text}\n${CFG.SITE_URL || location.href}`;
     (navigator.clipboard ? navigator.clipboard.writeText(full) : Promise.reject())
       .then(() => { $("copy").textContent = "コピーしました"; })
-      .catch(() => { $("copy").textContent = full; });
+      .catch(() => { $("copy").style.whiteSpace = "pre-line"; $("copy").textContent = full; });
   };
   $("xpost").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(CFG.SITE_URL || location.href)}`;
   if (pass) {
@@ -352,11 +352,13 @@ function finish() {
   }
   window.scrollTo({ top: 0 });
 }
+const shareTitle = n => plain(TITLE[n]).replace("区民", "文京区民");
 function shareText() {
   const L = LEVELS[cur], s = last.score;
+  // シェアの文章は改行つき。称号は、サイトを知らない人にも伝わるよう「5級文京区民」と書く（D45）
   return last.pass
-    ? `私は${plain(TITLE[cur])}です。${plain(KENTEI)} ${plain(L.name)} 合格（${s}/10）#文京区民検定`
-    : `${plain(KENTEI)} ${plain(L.name)}を受けて${plain(FAIL_TITLE)}になりました（${s}/10）#文京区民検定`;
+    ? `私は${shareTitle(cur)}です‼️\n📝${plain(KENTEI)} ${plain(L.name)}\n🌸合格（${s}/10）\n\n#文京区民検定`
+    : `${plain(FAIL_TITLE)}になりました…\n📝${plain(KENTEI)} ${plain(L.name)}\n💧不合格（${s}/10）\n\n#文京区民検定`;
 }
 const nameLen = s => [...s].length;
 $("nameform").addEventListener("submit", async ev => {
