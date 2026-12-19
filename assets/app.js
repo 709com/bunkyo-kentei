@@ -337,7 +337,7 @@ function finish() {
     setR("namehint", "名簿[めいぼ]には載[の]りません。名前[なまえ]はなくてもいいよ。");
   }
   const text = shareText();
-  setR("copy", pass ? `「私[わたし]は${TITLE[cur]}です」をコピー` : `「${FAIL_TITLE}になりました」をコピー`);
+  $("copy").style.whiteSpace = ""; setR("copy", "シェアの文章[ぶんしょう]をコピー");
   $("copy").onclick = () => {
     const full = `${text}\n${CFG.SITE_URL || location.href}`;
     (navigator.clipboard ? navigator.clipboard.writeText(full) : Promise.reject())
