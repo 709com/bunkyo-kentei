@@ -1,0 +1,101 @@
+/* 洗練デザインの見本（確認用。本番にはまだ入れていない） 2026-12-19 */
+:root{
+  --bg:#ffffff; --bg-alt:#f5f7f6; --fg:#0f1714; --muted:#56635d; --dk:#0f1f1a; --dk-fg:#f2f5f3;
+  --accent:#047857; --accent-fg:#ffffff; --tint:#eef6f1;
+  --paper:var(--bg); --card:var(--bg); --ink:var(--fg); --sub:var(--muted); --line:#e2e8e5;
+  --ai:var(--accent); --soft:var(--tint); --green:#047857; --red:#b3261e; --gold:#8a6a12; --yellow:#f2cd4f;
+  --font:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif; --title:var(--font);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0b0f0d; --bg-alt:#101613; --line:#1e2925; --fg:#e7ede9; --muted:#9aa8a2; --dk:#060908; --dk-fg:#e7ede9;
+  --accent:#34d399; --accent-fg:#04140d; --tint:#0f1a16; --green:#34d399; --red:#ef8a7f; --gold:#e0b85a; --yellow:#f2d777 } }
+html.keep-kiwi{ --font:'Kiwi Maru','Hiragino Maru Gothic ProN','BIZ UDPGothic','Yu Gothic',sans-serif; --title:'Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif }
+
+body{font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-top:0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap{gap:24px}
+b,strong,dt,th,h2,h3{font-weight:600}
+html.keep-kiwi b,html.keep-kiwi strong,html.keep-kiwi dt,html.keep-kiwi th,html.keep-kiwi h2,html.keep-kiwi h3{font-weight:500}
+
+.unofficial{background:var(--dk);color:var(--dk-fg);font-size:12px;line-height:1.7;text-align:center;padding:6px 12px;margin:0 -20px}
+body.quizmode .unofficial{display:none}
+
+header.top{border-bottom:0;padding:24px 0 0;gap:8px}
+h1{font-size:34px;line-height:1.2;letter-spacing:0;font-weight:700}
+header.top .tagline{font-size:17px;color:var(--muted)}
+
+.box{background:var(--bg-alt);border:0;border-radius:18px;padding:24px}
+.box.soft{background:var(--tint)}
+.box > h2{font-size:21px;line-height:1.3;border-bottom:0;padding-bottom:0;margin-bottom:17px}
+
+nav.tabs{border:0;border-radius:9999px;background:var(--bg-alt);padding:4px;gap:4px}
+nav.tabs button{border-radius:9999px;min-height:44px;font-size:14px;font-weight:400;color:var(--muted)}
+nav.tabs button + button{border-left:0}
+nav.tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);font-weight:600}
+html.keep-kiwi nav.tabs button[aria-selected="true"]{font-weight:500}
+nav.tabs button[aria-selected="true"] rt{color:var(--bg)}
+nav.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.steps{gap:8px;margin-bottom:17px}
+.steps span{border-bottom:1px solid var(--line);font-size:14px;font-weight:400;color:var(--muted);padding:4px 2px 8px}
+.lv{border:0;background:var(--bg);border-radius:11px;padding:12px 17px;min-height:44px;transition:transform .12s ease}
+.lv:hover,.lv:focus-visible{background:var(--bg);outline:2px solid var(--accent);outline-offset:2px}
+.lv:active{transform:scale(.98)}
+.lv .num{border:0;width:auto;height:auto;min-width:1.4em;font-size:28px;font-weight:700;letter-spacing:-.02em}
+html.keep-kiwi .lv .num{font-weight:500}
+.lv .name{font-size:19px;font-weight:600;line-height:1.5}
+html.keep-kiwi .lv .name{font-weight:500}
+.lv .sub{font-size:14px}
+.lv .go{color:var(--accent)}
+.rules{border-top:0;padding-top:0;margin-top:17px;font-size:14px;line-height:1.7}
+.zero{border:0;background:var(--bg);border-radius:11px;padding:12px 17px;font-weight:400;font-size:14px;align-items:center}
+.zero b{color:var(--fg);font-size:34px;font-weight:700;letter-spacing:-.02em}
+.note{font-size:12px;line-height:1.7}
+
+.q{font-size:19px;line-height:2;font-weight:600}
+html.keep-kiwi .q{font-weight:500}
+.qnum{font-size:14px;font-weight:400}
+.ch{border:1px solid var(--line);background:var(--bg);border-radius:11px;font-size:17px;padding:10px 14px;min-height:44px;transition:transform .12s ease}
+.ch:not([disabled]):hover,.ch:not([disabled]):focus-visible{background:var(--bg);border-color:var(--accent)}
+.ch:active{transform:scale(.98)}
+.ch .mk{border-width:1px;font-size:14px;font-weight:400}
+.judge{border-top:1px solid var(--line);font-size:21px;font-weight:600}
+.judge .exp{font-size:14px;line-height:1.7}
+.judge .src{font-size:12px}
+.bar{gap:4px;margin-bottom:17px}
+.bar i{height:4px;border-radius:9999px}
+.need{font-size:12px}
+
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);border-radius:9999px;padding:8px 22px;min-height:44px;
+  font-size:17px;font-weight:400;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:transform .12s ease}
+.btn:active{transform:scale(.95)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line);font-size:14px;padding:8px 16px}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{gap:12px}
+
+.result .big{font-size:40px;font-weight:700;line-height:1.3}
+html.keep-kiwi .result .big{font-weight:500}
+.result .lvl,.result .score{font-size:14px;font-weight:400}
+.namebox{border-top:1px solid var(--line);margin-top:24px;padding-top:17px}
+input[type=text]{border:1px solid var(--line);border-radius:11px;min-height:44px;font-size:17px;padding:8px 14px}
+input[type=text]:focus-visible{outline:2px solid var(--accent)}
+.certwrap img{box-shadow:none;border-radius:8px}
+.stamps{border-top:1px solid var(--line);margin-top:17px;padding-top:17px}
+.stamps .cap{font-size:12px}
+
+.meibo h3{font-size:19px;border-bottom:1px solid var(--line)}
+.meibo .one{border:0;background:var(--bg);border-radius:11px;font-weight:400;font-size:14px;padding:12px}
+.meibo .one b{color:var(--fg);font-weight:700;font-size:44px}
+.faq dt{font-size:17px;margin-top:17px}
+.faq dt::before{color:var(--accent);font-weight:600}
+.faq dd{border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--fg)}
+.faq dd::before{color:var(--muted);font-weight:400}
+
+.bubble{border:0;background:var(--bg-alt);border-radius:18px 18px 18px 4px;font-size:14px;font-weight:400;padding:6px 14px}
+.box .bubble{background:var(--bg)}
+footer{font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-top:24px}
+.devbanner{border:1px solid var(--line);color:var(--muted);border-radius:11px;font-size:12px;font-weight:400}
+.pop,.streak.go,.judge.hit svg,.stamp.fresh{animation-timing-function:ease-out}
+.doc h2{font-size:19px;border-bottom:0}
+.doc p,.doc li{font-size:17px}
+@media (max-width:440px){ h1{font-size:30px} .box{padding:20px 17px} .q{font-size:19px} .ch{font-size:17px;letter-spacing:0} }
