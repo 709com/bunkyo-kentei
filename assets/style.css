@@ -322,3 +322,23 @@ footer{font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-t
 .doc h2{font-size:19px;border-bottom:0}
 .doc p,.doc li{font-size:17px}
 @media (max-width:440px){ h1{font-size:30px} .box{padding:20px 17px} .q{font-size:19px} .ch{font-size:17px;letter-spacing:0} }
+
+/* レビュー担当の指摘への直し（2026-12-20） */
+.btn{align-items:baseline;line-height:1.6;padding-block:9px}
+.ch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ch[disabled]:not(.ok):not(.ng):hover{border-color:var(--line);background:var(--card)}
+.judge > div{min-width:0}
+.judge .src{overflow-wrap:anywhere}
+input[type=text]{border-color:var(--muted)}
+@media (hover:none){ .lv:hover{outline:none} }
+@media (max-width:440px){
+  .namebox .row{flex-direction:column;align-items:stretch}
+  .namebox .row input[type=text]{flex:none}
+  .stamps ol{gap:4px}
+  .stamp{width:44px;height:44px;font-size:.7rem}
+  .stamp b{font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .lv,.btn,.ch{transition:none}
+  .lv:active,.btn:active,.ch:active{transform:none}
+}
