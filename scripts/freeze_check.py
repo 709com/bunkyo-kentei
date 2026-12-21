@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-today = (datetime.datetime.utcnow() + datetime.timedelta(hours=9)).date().isoformat()
+today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
 data = json.loads((Path(__file__).resolve().parent.parent / "freeze.json").read_text(encoding="utf-8"))
 for p in data.get("periods", []):
     if p["from"] <= today <= p["to"]:

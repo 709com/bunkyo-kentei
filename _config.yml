@@ -6,3 +6,4 @@ exclude:
   - DECISIONS.md
   - README.md
   - .github
+  - .claude
