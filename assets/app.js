@@ -512,6 +512,11 @@ async function drawCert({ name, number }) {
   // キャラ（左下に小さく）
   const ci = await charaImage();
   if (ci) { ctx.globalAlpha = .9; ctx.drawImage(ci, ix + 80, bottom - 110, 100, 100); ctx.globalAlpha = 1; }
+  // 公式の検定と見まちがえられないように、画像の中にも一言（画像だけが出回っても伝わるように）
+  ctx.fillStyle = "#56635d"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  ctx.font = `700 24px ${FONT}`;
+  ctx.fillText("※文京区の公式の検定ではありません", W / 2, H - 88);
+  ctx.textAlign = "start";
   // 表示と保存
   const url = cv.toDataURL("image/png");
   $("certimg").src = url;
