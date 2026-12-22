@@ -490,7 +490,7 @@ async function drawCert({ name, number }) {
   body.forEach((t, i) => cols.push({ t, size: 54, w: 700, gap: i === body.length - 1 ? 95 : 72, indent: i === 0 ? 0 : 54 }));
   cols.push({ t: `十問中 ${kj(last.score)}問正解`, size: 40, w: 700, gap: 56, indent: 260 });
   if (number) cols.push({ t: `第${number}番目の区民`, size: 40, w: 700, gap: 56, indent: 260 });
-  cols.push({ t: today, size: 42, w: 700, gap: 0, indent: 120 });
+  cols.push({ t: today, size: 42, w: 700, gap: 0, indent: 96 });
   let x = W - 150;
   // 列が多いとき（番号つき）は、いちばん左の発行元と印が枠からはみ出さないように、列の間を少し詰める
   const room = (W - 150) - (150 + 64), need = cols.reduce((s, c) => s + c.gap, 0);
