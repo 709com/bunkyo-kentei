@@ -7,7 +7,18 @@ from pathlib import Path
 today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
 try:
     data = json.loads((Path(__file__).resolve().parent.parent / "freeze.json").read_text(encoding="utf-8"))
-    periods = [(p["from"], p["to"]) for p in data.get("periods", [])]
+    if not isinstance(data, dict) or not isinstance(data.get("periods"), list):
+        raise ValueError("periods の一覧がありません")
+    periods = []
+    for p in data["periods"]:
+        f, t = p["from"], p["to"]
+        if not (isinstance(f, str) and isinstance(t, str)):
+            raise ValueError("from・to は YYYY-MM-DD の文字で書いてください")
+        if datetime.date.fromisoformat(f) > datetime.date.fromisoformat(t):
+            raise ValueError(f"from（{f}）が to（{t}）より後です")
+        if len(f) != 10 or len(t) != 10:
+            raise ValueError("from・to は YYYY-MM-DD の形で書いてください")
+        periods.append((f, t))
 except Exception as e:  # 読めないときは安全側（止める）。理由を出して気づけるようにする
     print(f"freeze.json を読めないので更新しません（理由：{type(e).__name__}: {e}）")
     sys.exit(1)
