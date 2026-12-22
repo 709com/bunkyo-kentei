@@ -357,8 +357,8 @@ function shareText() {
   const L = LEVELS[cur], s = last.score;
   // シェアの文章は改行つき。称号は、サイトを知らない人にも伝わるよう「5級文京区民」と書く（D45）
   return last.pass
-    ? `私は${shareTitle(cur)}です‼️\n📝${plain(KENTEI)} ${plain(L.name)}\n🌸合格（${s}/10）\n\n#文京区民検定`
-    : `${plain(FAIL_TITLE)}になりました…\n📝${plain(KENTEI)} ${plain(L.name)}\n💧不合格（${s}/10）\n\n#文京区民検定`;
+    ? `私は${shareTitle(cur)}です‼️\n📝${plain(KENTEI)}（非公式） ${plain(L.name)}\n🌸合格（${s}/10）\n\n#文京区民検定`
+    : `${plain(FAIL_TITLE)}になりました…\n📝${plain(KENTEI)}（非公式） ${plain(L.name)}\n💧不合格（${s}/10）\n\n#文京区民検定`;
 }
 const nameLen = s => [...s].length;
 $("nameform").addEventListener("submit", async ev => {
@@ -504,9 +504,9 @@ async function drawCert({ name, number }) {
   // 発行元と印（いちばん左の列、下そろえ）
   const ix = Math.min(x - 64, 150);
   ctx.font = `700 50px ${FONT}`;
-  vtext(ctx, "文京区民検定", ix, 0, 50, { bottom: bottom - 130 });
+  vtext(ctx, "文京区民検定", ix, 0, 50, { bottom: bottom - 144 });
   ctx.save();
-  ctx.translate(ix, bottom - 50); ctx.rotate(-0.08);
+  ctx.translate(ix, bottom - 64); ctx.rotate(-0.08);
   ctx.strokeStyle = "#c8372d"; ctx.fillStyle = "#c8372d"; ctx.lineWidth = 6;
   ctx.strokeRect(-56, -56, 112, 112); ctx.lineWidth = 2; ctx.strokeRect(-46, -46, 92, 92);
   ctx.font = `700 40px ${FONT}`;
@@ -514,7 +514,7 @@ async function drawCert({ name, number }) {
   ctx.restore();
   // キャラ（左下に小さく）
   const ci = await charaImage();
-  if (ci) { ctx.globalAlpha = .9; ctx.drawImage(ci, ix + 80, bottom - 110, 100, 100); ctx.globalAlpha = 1; }
+  if (ci) { ctx.globalAlpha = .9; ctx.drawImage(ci, ix + 80, bottom - 124, 100, 100); ctx.globalAlpha = 1; }
   // 公式の検定と見まちがえられないように、画像の中にも一言（画像だけが出回っても伝わるように）
   ctx.fillStyle = "#56635d"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
   ctx.font = `700 28px ${FONT}`;
