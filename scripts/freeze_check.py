@@ -2,6 +2,7 @@
 freeze.json が読めない・形がおかしいときは 2 を返す（止めたうえで、失敗として気づけるようにする）。"""
 import datetime
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -15,10 +16,10 @@ try:
         f, t = p["from"], p["to"]
         if not (isinstance(f, str) and isinstance(t, str)):
             raise ValueError("from・to は YYYY-MM-DD の文字で書いてください")
+        if not (re.fullmatch(r"\d{4}-\d{2}-\d{2}", f) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", t)):
+            raise ValueError("from・to は YYYY-MM-DD の形で書いてください")
         if datetime.date.fromisoformat(f) > datetime.date.fromisoformat(t):
             raise ValueError(f"from（{f}）が to（{t}）より後です")
-        if len(f) != 10 or len(t) != 10:
-            raise ValueError("from・to は YYYY-MM-DD の形で書いてください")
         periods.append((f, t))
 except Exception as e:  # 読めないときは安全側（止める）。理由を出して気づけるようにする
     print(f"freeze.json を読めないので更新しません（理由：{type(e).__name__}: {e}）")
