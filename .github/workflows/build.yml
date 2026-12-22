@@ -25,7 +25,10 @@ jobs:
       - name: 停止期間かどうか確認
         id: freeze
         run: |
-          if python scripts/freeze_check.py; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "ok=0" >> "$GITHUB_OUTPUT"; fi
+          rc=0; python scripts/freeze_check.py || rc=$?
+          if [ "$rc" = "0" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"
+          elif [ "$rc" = "1" ]; then echo "ok=0" >> "$GITHUB_OUTPUT"
+          else echo "::error::freeze.json を読めません。中身を直してください（それまで問題の更新は止まります）"; exit 1; fi
 
       - name: 問題を作る
         if: steps.freeze.outputs.ok == '1'

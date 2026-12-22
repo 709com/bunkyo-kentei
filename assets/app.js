@@ -492,6 +492,9 @@ async function drawCert({ name, number }) {
   if (number) cols.push({ t: `第${number}番目の区民`, size: 40, w: 700, gap: 56, indent: 260 });
   cols.push({ t: today, size: 42, w: 700, gap: 0, indent: 120 });
   let x = W - 150;
+  // 列が多いとき（番号つき）は、いちばん左の発行元と印が枠からはみ出さないように、列の間を少し詰める
+  const room = (W - 150) - (150 + 64), need = cols.reduce((s, c) => s + c.gap, 0);
+  if (need > room) cols.forEach(c => { c.gap = c.gap * room / need; });
   for (const c of cols) {
     const size = fitSize(c.t, c.size, maxLen - (c.indent || 0));
     ctx.font = `${c.w} ${size}px ${FONT}`;
